@@ -16,19 +16,7 @@
 <meta property="og:description" content="Pagamento internacional para importadores. Custo inteiro na tela antes do Pix, comprovante completo no fim.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-<script>
-  // API pública: PTAX do dia e lista do beta. Sem resposta, o simulador usa o câmbio de mercado e, por último, ref_rate.
-  window.FOXYPAY = {
-    api: ["https://api.foxypay.com.br/api/v1", "https://3-138-82-54.sslip.io/api/v1"],
-    fx: "https://economia.awesomeapi.com.br/last/USD-BRL",
-    ptaxPath: "/public/ptax", // PTAX de venda do dia, buscada no nosso servidor (cache de 15 min)
-    // Preço público (tabela versionada). Taxa FoxyPay única, já com conversão e rede do parceiro; a divisão interna não vai para o site.
-    // Câmbio base = PTAX de venda; ref_rate só vale se PTAX e mercado não responderem. Banco = estimativa de mercado.
-    pricing: { fee_table: 0.008, fee_beta: 0.004, usd_account_extra: 0.0015, ach_usd: 0.75, wire_usd: 17, ref_rate: 5.42, bank_spread: 0.04, bank_iof: 0.0038, bank_fee_brl: 150, iof: 0.0038 },
-    // Conteúdo que depende de parecer: iofMode = "pending" | "none" | "bp38"; fxNoteFinal e legalFinal viram true com o texto aprovado; guiaContabilUrl quando o guia existir
-    content: { iofMode: "pending", fxNoteFinal: false, legalFinal: false, guiaContabilUrl: null }
-  };
-</script>
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -172,6 +160,30 @@ nav.top .acts{display:flex;gap:8px;align-items:center}
 .tip[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tipbox{margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--ink-2);line-height:1.45}
 .sim .btn{width:100%;margin-top:14px}
+.route{margin-bottom:12px}
+.route .lbl{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-family:"Gabarito",sans-serif}
+.rseg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rseg button{flex:1 1 0;min-width:84px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.rseg button b{font-size:.86rem;font-weight:600}
+.rseg button span{font-size:.72rem;color:var(--muted)}
+.rseg button:hover{border-color:var(--ink-2)}
+.rseg button[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rseg button:focus-visible{outline:2px solid var(--ruiva);outline-offset:2px}
+.rhint{margin-top:6px;font-size:.76rem;color:var(--muted)}
+.est{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--mel-soft);color:var(--mel-ink);font-family:"Figtree",sans-serif;font-size:.68rem;font-weight:600;white-space:nowrap;vertical-align:1px}
+.hold{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--mel-soft);color:var(--ink-2);font-size:.78rem;line-height:1.4}
+.rates{margin-top:20px;padding:20px 24px 18px}
+.rates .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.rates .rh span{font-size:.8rem;color:var(--muted)}
+.tscroll{overflow-x:auto}
+.rt{width:100%;border-collapse:collapse;font-size:.9rem;min-width:600px}
+.rt th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:"Gabarito",sans-serif;font-weight:700;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+.rt td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.rt tr:last-child td{border-bottom:0}
+.rt td b{display:block;color:var(--ink);font-weight:600}
+.rt td small{display:block;color:var(--muted);font-size:.76rem;margin-top:1px}
+.rt .fee{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rates .legal{margin-top:10px}
 .legal{font-size:.76rem;color:var(--muted);line-height:1.45}
 .sim .legal{margin-top:10px}
 
@@ -242,6 +254,7 @@ section{padding:88px 0}
 .brow .track{height:8px;border-radius:8px;background:var(--surface-2);margin:10px 0 8px;overflow:hidden}
 .brow .track i{display:block;height:100%;border-radius:8px;background:var(--line-2)}
 .brow.fx .track i{background:var(--ruiva)}
+.brow .track i.rng{background:repeating-linear-gradient(135deg,var(--line-2) 0 6px,var(--surface-2) 6px 9px)}
 .brow.fx .l b,.brow.fx .l .v{color:var(--ruiva-ink)}
 .brow small{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--muted)}
 .brow small .mono{color:var(--ink-2)}
@@ -387,9 +400,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
         <a class="btn ghost" href="#custos">Ver preços</a>
       </div>
       <dl class="facts">
-        <div><dt class="num">0,8%</dt><dd>taxa única sobre a PTAX</dd></div>
+        <div><dt class="num" data-fee="table">0,8%</dt><dd>taxa única sobre a PTAX</dd></div>
         <div><dt class="num">R$ 0</dt><dd>de mensalidade</dd></div>
-        <div><dt>Minutos</dt><dd>até a carteira do fornecedor</dd></div>
+        <div><dt>Minutos</dt><dd>na rota carteira; prazo bancário na conta em dólar</dd></div>
       </dl>
     </div>
 
@@ -404,30 +417,36 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
             </div>
             <div class="field">
               <label for="dest">Destino</label>
-              <div class="inp"><select id="dest"><option value="cn">China · carteira (USDT)</option><option value="us">EUA · carteira (USDC)</option><option value="ach">EUA · conta em dólar (ACH)</option><option value="wire">EUA · conta em dólar (Fedwire)</option></select></div>
+              <div class="inp"><select id="dest"><option value="cn">China continental</option><option value="hk">Hong Kong</option><option value="us">Estados Unidos</option></select></div>
             </div>
+          </div>
+          <div class="route">
+            <span class="lbl" id="route-lbl">Como o fornecedor recebe</span>
+            <div class="rseg" id="route" role="group" aria-labelledby="route-lbl"></div>
+            <p class="rhint" id="route-hint" aria-live="polite"></p>
           </div>
           <div class="chips" id="usdhelp" aria-label="Valores rápidos">
             <button class="chip" data-v="2500">2.500</button>
             <button class="chip" data-v="10000">10.000</button>
             <button class="chip" data-v="25000">25.000</button>
-            <span class="seg" role="group" aria-label="Preço"><button type="button" id="o-plan-t" aria-pressed="true">Tabela 0,8%</button><button type="button" id="o-plan-b" aria-pressed="false">Beta 0,4%</button></span>
+            <span class="seg" role="group" aria-label="Preço"><button type="button" id="o-plan-t" aria-pressed="true">Tabela <span data-fee="table">0,8%</span></button><button type="button" id="o-plan-b" aria-pressed="false">Beta <span data-fee="beta">0,4%</span></button></span>
           </div>
           <div class="qrow"><span class="k">Câmbio base<small id="o-rate-src">PTAX de venda, sem taxa · carregando…</small></span><input id="o-rate" inputmode="decimal" value="5,4200" aria-label="Câmbio base, editável"></div>
-          <div class="qrow"><span class="k">Taxa FoxyPay (<span id="o-tk-p">0,8%</span>)<small>já inclui conversão e rede do parceiro</small></span><span class="v num" id="o-tk">R$ 433,60</span></div>
-          <div class="qrow"><span class="k" id="o-net-k">Tarifa de destino</span><span class="v num" id="o-net">incluída</span></div>
-          <div class="qrow"><span class="k">IOF</span><span class="v num" id="o-iof">na cotação</span></div>
-          <div class="qrow total"><span class="k">Total debitado via Pix</span><span class="v num" id="o-total">R$ 54.633,60</span></div>
+          <div class="qrow"><span class="k">Principal<small id="o-prin-d">US$ × câmbio base</small></span><span class="v num" id="o-prin">—</span></div>
+          <div class="qrow"><span class="k">Taxa FoxyPay (<span id="o-tk-p">0,8%</span>)<small>já inclui conversão e rede do parceiro</small></span><span class="v num" id="o-tk">—</span></div>
+          <div class="qrow"><span class="k">Tarifa de liquidação<small id="o-liq-d">carteira: sem tarifa</small></span><span class="v num" id="o-liq">—</span></div>
+          <div class="qrow total"><span class="k">Total debitado via Pix</span><span class="v num" id="o-total">—</span></div>
           <div class="vet" id="vetbox">
-            <div class="row"><span class="k">VET equivalente <button type="button" class="tip" id="vet-tip-btn" aria-expanded="false" aria-controls="vet-tip" aria-label="O que é VET equivalente">?</button></span><span class="v num" id="o-vet">R$ 5,4634</span></div>
-            <p class="tipbox" id="vet-tip" hidden>Calculado como o VET da operação de câmbio, para você comparar direto. Neste trilho não há contrato de câmbio bancário; a execução é por prestador de serviços de ativos virtuais parceiro.</p>
-            <div class="row cmp"><span class="k" id="o-bank-k">Banco, estimativa de mercado</span><span class="v num" id="o-bank-vet">R$ 5,6724</span></div>
-            <div class="diff" id="o-diff">R$ 0,21 a menos por dólar · <span id="o-save">R$ 2.100</span> no total</div>
+            <div class="row"><span class="k">Custo por dólar <button type="button" class="tip" id="vet-tip-btn" aria-expanded="false" aria-controls="vet-tip" aria-label="O que é o custo por dólar">?</button></span><span class="v num" id="o-cpd">—</span></div>
+            <p class="tipbox" id="vet-tip" hidden>Total em reais dividido pelos dólares entregues, com tudo incluído: é o VET equivalente. Calculado como o VET da operação de câmbio, para você comparar direto. Neste trilho não há contrato de câmbio bancário; a execução é por prestador de serviços de ativos virtuais parceiro.</p>
+            <div class="row cmp"><span class="k" id="o-bank-k">Banco, estimativa</span><span class="v num" id="o-bank-vet">—</span></div>
+            <div class="diff" id="o-diff">Economia estimada · estimativa, não é cotação</div>
             <label class="own"><span>VET do seu banco (opcional):</span><input id="o-own" inputmode="decimal" placeholder="5,6500"></label>
           </div>
+          <p class="hold" id="o-hold" hidden data-hold></p>
           <span id="o-bank" hidden></span>
           <a class="btn" href="https://app.foxypay.com.br/criar-conta">Pedir acesso para pagar</a>
-          <p class="legal">Banco: estimativa de mercado com spread de 4%, IOF de 0,38% e tarifa de R$ 150. Cotação travada enquanto você paga o Pix.</p>
+          <p class="legal" id="o-legal">Banco: estimativa, não é cotação. Sem IOF nos dois lados; se houver IOF, ele aparece na cotação. Cotação travada enquanto você paga o Pix.</p>
         </div>
       </div>
     </div>
@@ -436,7 +455,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
 
 <div class="trust">
   <div class="wrap">
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span><b>Parceiro regulado</b>Conversão e envio por [Parceiro PSAV], autorizada pelo Banco Central</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span><b>Parceiro PSAV</b>Conversão e envio por [Parceiro PSAV], em processo de autorização no Banco Central</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Pix em conta autorizada</b>Recebido por instituição de pagamento, nunca por nós</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Só CNPJ</b>2FA obrigatório e trilha de auditoria</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Comprovante verificável</b>Número e hash conferidos no site</span></div>
@@ -450,7 +469,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <ol>
         <li><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><time>14:02:11</time><h3>Cotação travada</h3><p>Custo em cinco linhas. O valor do Pix é o valor final.</p></li>
         <li><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><time>14:03:40</time><h3>Pix recebido</h3><p>Valor exato, na conta da instituição autorizada.</p></li>
-        <li><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><time>14:05:02</time><h3>Convertido e enviado</h3><p>Pelo parceiro autorizado pelo Banco Central.</p></li>
+        <li><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><time>14:05:02</time><h3>Convertido e enviado</h3><p>Pelo parceiro, em processo de autorização no Banco Central.</p></li>
         <li><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><time>14:09:15</time><h3>Entregue</h3><p>Comprovante pronto para baixar.</p></li>
       </ol>
       <div class="pre"><span><b>Antes do primeiro:</b> cadastro da empresa, até 1 dia útil</span><span><b>Cada fornecedor</b> é checado antes do primeiro envio</span></div>
@@ -466,9 +485,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
         <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span></div>
         <div><h3>Paga onde o fornecedor já recebe</h3><p>Carteira em dólar digital ou conta bancária em dólar.</p></div>
         <div class="ui" aria-hidden="true">
-          <div class="r"><span class="cc">CN</span><span class="grow"><b>Carteira do fornecedor</b><small>minutos</small></span></div>
-          <div class="r"><span class="cc">HK</span><span class="grow"><b>Conta em dólar · SWIFT</b><small>1 a 5 dias úteis</small></span></div>
-          <div class="r"><span class="cc">US</span><span class="grow"><b>Conta em dólar · ACH ou Fedwire</b><small>1 a 2 dias · mesmo dia</small></span></div>
+          <div class="r"><span class="cc">CN</span><span class="grow"><b>Conta em dólar · SWIFT</b><small>1 a 3 dias úteis</small></span></div>
+          <div class="r"><span class="cc">HK</span><span class="grow"><b>Carteira (USDT) ou SWIFT</b><small>minutos na carteira · 1 a 3 dias úteis</small></span></div>
+          <div class="r"><span class="cc">US</span><span class="grow"><b>Carteira (USDC), ACH ou Fedwire</b><small>minutos · 1 a 2 dias úteis · mesmo dia</small></span></div>
           <div class="foot">Conta em yuan não está disponível.</div>
         </div>
       </div>
@@ -518,19 +537,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <div class="card fees" style="box-shadow:none">
         <dl>
           <div><dt>Câmbio base</dt><dd>dólar × PTAX de venda do Banco Central, sem taxa</dd></div>
-          <div><dt>Taxa FoxyPay</dt><dd><span class="mono">0,8%</span> · <span class="mono">0,4%</span> no beta, por 90 dias<small>já inclui conversão e rede do parceiro</small></dd></div>
-          <div><dt>Tarifa de destino</dt><dd>incluída na carteira (USDT ou USDC)<small>conta em dólar nos EUA: <span class="mono">0,15% + US$ 0,75</span> por ACH ou <span class="mono">0,15% + US$ 17</span> por Fedwire</small></dd></div>
+          <div><dt>Taxa FoxyPay</dt><dd><span class="mono" data-fee="table">0,8%</span> · <span class="mono" data-fee="beta">0,4%</span> no beta, por <span data-beta-days>90</span> dias<small>sobre o principal, já com conversão e rede do parceiro</small></dd></div>
+          <div><dt>Tarifa de liquidação</dt><dd>sem tarifa na rota carteira<small>conta em dólar por ACH, Fedwire ou SWIFT: tarifa por rota, na tabela abaixo</small></dd></div>
           <div><dt>IOF</dt><dd id="cmp-iof">conforme legislação vigente, exibido na cotação</dd></div>
-          <div><dt>Total debitado</dt><dd>a soma, com o VET equivalente logo abaixo</dd></div>
+          <div><dt>Total debitado</dt><dd>a soma, com o custo por dólar logo abaixo</dd></div>
         </dl>
       </div>
-      <div class="card cmpc" style="box-shadow:none">
-        <div class="top"><b>R$ 100 mil para a carteira do fornecedor</b><span>custo além do câmbio base</span></div>
-        <div class="brow"><div class="l"><b>Banco</b><span class="v">≈ R$ 4.530</span></div><div class="track"><i style="width:100%"></i></div><small><span>estimativa de mercado · 2 a 5 dias úteis</span><span>VET <span class="mono">5,645</span></span></small></div>
-        <div class="brow fx"><div class="l"><b>FoxyPay</b><span class="v">R$ 800</span></div><div class="track"><i style="width:17.7%"></i></div><small><span>R$ 400 no beta · com comprovante · minutos</span><span>VET equivalente <span class="mono">5,443</span> · beta <span class="mono">5,422</span></span></small></div>
-        <div class="brow"><div class="l"><b>Por conta própria</b><span class="v">≈ R$ 370</span></div><div class="track"><i style="width:8.2%"></i></div><small><span>sem CNPJ, sem invoice, sem comprovante</span><span>VET <span class="mono">5,420</span></span></small></div>
-        <p class="legal" style="margin-top:14px">PTAX de exemplo 5,40. Banco: estimativa de mercado com spread de 4%, IOF de 0,38% e tarifa de R$ 150. FoxyPay sem IOF, que aparece na cotação. VET equivalente = reais debitados ÷ dólares da invoice. Prazos de banco e de conta própria variam.</p>
-      </div>
+      <div class="card cmpc" id="cmp-card" style="box-shadow:none" aria-live="polite"></div>
+    </div>
+    <div class="card rates" style="box-shadow:none">
+      <div class="rh"><h3>Tarifas por rota de liquidação</h3><span>cobradas além da Taxa FoxyPay</span></div>
+      <div class="tscroll"><table class="rt"><thead><tr><th scope="col">Rota</th><th scope="col">Tarifa</th><th scope="col">Prazo típico</th><th scope="col">Destinos atendidos</th></tr></thead><tbody id="rates-body"></tbody></table></div>
+      <p class="legal">Prazos típicos de cada trilho, sujeitos a confirmação. Tarifa em reais = principal × percentual + valor fixo em dólar × câmbio. <span data-hold></span></p>
     </div>
   </div>
 </section>
@@ -561,10 +579,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <ul class="checks">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Comprovante consolidado</b> com invoice, fornecedor, cinco linhas de custo e rastro do Pix à entrega.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Extrato mensal</b> em CSV ou XLSX e <b>acesso de leitura</b> para o escritório.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Registro</b> pelo parceiro autorizado, finalidade "pagamento de importação".</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Registro</b> pelo parceiro, finalidade "pagamento de importação".</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Verificação pública</b> em <a href="verificar/">foxypay.com.br/verificar</a>, por cinco anos.</span></li>
       </ul>
-      <p class="fxnote" id="fx-note-doc">O pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador autorizado pelo Banco Central. Não há contrato de câmbio bancário. Se a sua contabilidade exige um, fale com a gente: estamos habilitando um segundo trilho com câmbio bancário.</p>
+      <p class="fxnote" id="fx-note-doc">O pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador em processo de autorização no Banco Central. Não há contrato de câmbio bancário. Se a sua contabilidade exige um, fale com a gente: estamos habilitando um segundo trilho com câmbio bancário.</p>
       <p class="legal" style="margin-top:12px">Não damos parecer fiscal. <span id="guia-contabil">Guia contábil em preparação com contador e jurídico.</span></p>
     </div>
   </div>
@@ -572,14 +590,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
 
 <section id="seguranca" class="dark">
   <div class="wrap">
-    <div class="shead"><div><p class="eyebrow">Segurança</p><h2>Seu dinheiro não passa por nós.</h2><p>A FoxyPay orquestra e documenta. Quem recebe, converte e envia são instituições autorizadas.</p></div></div>
+    <div class="shead"><div><p class="eyebrow">Segurança</p><h2>Seu dinheiro não passa por nós.</h2><p>A FoxyPay orquestra e documenta. Quem recebe, converte e envia são instituições parceiras.</p></div></div>
     <div class="sgrid">
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Pix em conta autorizada</h3><p>O valor entra na instituição de pagamento parceira, não na FoxyPay.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><h3>Execução regulada</h3><p>Conversão e envio por PSAV autorizado pelo Banco Central.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><h3>Execução pelo parceiro</h3><p>Conversão e envio por PSAV em processo de autorização no Banco Central.</p></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><h3>Revisão automática</h3><p>Fornecedor novo, valor alto ou Pix diferente param antes de sair.</p></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Conta protegida</h3><p>2FA obrigatório, papéis por usuário e auditoria de cada ação.</p></div>
     </div>
-    <p class="disclose">Conversão e envio: <b>[Parceiro PSAV]</b>, autorizada pelo Banco Central (Resoluções BCB 519, 520 e 521). Pix: <span id="ip-nome">instituição de pagamento parceira, informada na tela de pagamento</span>. A FoxyPay não recebe, custodia nem converte recursos dos clientes.</p>
+    <p class="disclose">Conversão e envio: <b>[Parceiro PSAV]</b>, em processo de autorização no Banco Central (Resoluções BCB 519, 520 e 521). Pix: <span id="ip-nome">instituição de pagamento parceira, informada na tela de pagamento</span>. A FoxyPay não recebe, custodia nem converte recursos dos clientes.</p>
   </div>
 </section>
 
@@ -591,11 +609,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <p>Outra dúvida? <a href="mailto:contato@foxypay.com.br">contato@foxypay.com.br</a></p>
     </div>
     <div class="faq">
-      <details open><summary>Como o fornecedor recebe?</summary><p>Na China, na carteira dele em USDT (Tron ou Polygon), em minutos, ou em conta em dólar em Hong Kong ou na China por SWIFT, em 1 a 5 dias úteis. Nos EUA, na carteira em USDC ou em conta em dólar por ACH (1 a 2 dias) ou Fedwire (mesmo dia).</p></details>
+      <details open><summary>Como o fornecedor recebe?</summary><p>Pela rota que você escolhe na cotação. Carteira: stablecoin (USDT ou USDC) direto na carteira do fornecedor, em minutos. Conta em dólar: dólar na conta bancária dele, por ACH (1 a 2 dias úteis), Fedwire (mesmo dia útil) ou SWIFT (1 a 3 dias úteis). China continental: conta em dólar por SWIFT. Hong Kong: carteira (USDT) ou SWIFT. Estados Unidos: carteira (USDC), ACH ou Fedwire.</p></details>
       <details><summary>O que é cotação travada?</summary><p>Ao confirmar, a cotação fica fixa e o Pix sai com o valor exato. O prazo para pagar aparece na tela. Pix dentro do prazo, custo garantido; fora dele, a cotação expira e nada é cobrado.</p></details>
-      <details><summary>Tem contrato de câmbio?</summary><p id="fx-note-faq">Não. Neste trilho o pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador autorizado pelo Banco Central. Você recebe o comprovante consolidado, com invoice, fornecedor, cinco linhas de custo e rastro completo. Se precisa de contrato de câmbio, fale com a gente.</p></details>
+      <details><summary>Tem contrato de câmbio?</summary><p id="fx-note-faq">Não. Neste trilho o pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador em processo de autorização no Banco Central. Você recebe o comprovante consolidado, com invoice, fornecedor, cinco linhas de custo e rastro completo. Se precisa de contrato de câmbio, fale com a gente.</p></details>
       <details><summary>O que é o VET equivalente?</summary><p>Total debitado em reais dividido pelos dólares da invoice, com tudo incluído. É a mesma conta do VET do contrato de câmbio do banco, para você comparar direto.</p></details>
-      <details><summary>Quais são os limites?</summary><p>US$ 50 mil por pagamento e US$ 100 mil por mês no cadastro padrão. Mais que isso, com documentos financeiros no cadastro, em até 1 dia útil.</p></details>
+      <details><summary>Quais são os limites?</summary><p>US$ 50 mil por pagamento e US$ 100 mil por mês no cadastro padrão. Mais que isso, com documentos financeiros no cadastro, em até 1 dia útil. <span data-hold></span></p></details>
       <details><summary>E se der errado no meio?</summary><p>Sem envio, o valor volta para a conta de origem do Pix e nenhuma taxa é cobrada. Cada mudança de status chega por e-mail.</p></details>
     </div>
   </div>
@@ -606,8 +624,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
     <div class="card beta">
       <div class="l">
         <p class="eyebrow">Beta fechado</p>
-        <h2 style="margin-top:12px">Cinco importadores. 0,4% por 90 dias.</h2>
-        <p>No beta a Taxa FoxyPay é 0,4% por 90 dias, depois 0,8%, já com a conversão e a rede do parceiro. Tarifa de destino (conta em dólar) e IOF aparecem na cotação.</p>
+        <h2 style="margin-top:12px">Cinco importadores. <span data-fee="beta">0,4%</span> por <span data-beta-days>90</span> dias.</h2>
+        <p>No beta a Taxa FoxyPay é <span data-fee="beta">0,4%</span> por <span data-beta-days>90</span> dias, depois <span data-fee="table">0,8%</span>, já com a conversão e a rede do parceiro. A tarifa de liquidação (conta em dólar) aparece na cotação; o IOF também, se houver.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pagamentos reais de até R$ 50 mil</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Equipe acompanhando cada envio</li>
@@ -644,7 +662,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <div><h4>Empresa</h4><ul><li><a href="mailto:contato@foxypay.com.br">contato@foxypay.com.br</a></li><li><a href="marca/">Marca</a></li><li><a href="https://app.foxypay.com.br/termos">Termos de uso</a></li><li><a href="https://app.foxypay.com.br/privacidade">Privacidade</a></li></ul></div>
     </div>
     <div class="regs">
-      <p>FoxyPay · Foxy Desenvolvimento de Software Não Customizável Ltda. · CNPJ 69.955.062/0001-53 · Santos, SP. Empresa de tecnologia: não é instituição financeira, de pagamento nem prestadora de serviços de ativos virtuais. Conversão e envio por [Parceiro PSAV], autorizada pelo Banco Central; Pix recebido por instituição de pagamento autorizada. A FoxyPay não recebe, custodia nem converte recursos dos clientes. Simulações são ilustrativas e não constituem oferta. Não prestamos consultoria fiscal.</p>
+      <p>FoxyPay · Foxy Desenvolvimento de Software Não Customizável Ltda. · CNPJ 69.955.062/0001-53 · Santos, SP. Empresa de tecnologia: não é instituição financeira, de pagamento nem prestadora de serviços de ativos virtuais. Conversão e envio por [Parceiro PSAV], em processo de autorização no Banco Central; Pix recebido por instituição de pagamento autorizada. A FoxyPay não recebe, custodia nem converte recursos dos clientes. Simulações são ilustrativas e não constituem oferta. Não prestamos consultoria fiscal.</p>
       <p>© 2026 FoxyPay</p>
     </div>
   </div>
@@ -655,20 +673,49 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   var WM='<span>Fox</span><svg class="yg" viewBox="0 0 62 70" aria-hidden="true"><path d="M8 22 L33 70"/><path d="M58 22 L20 92 C8 114 30 124 62 118 C92 112 118 106 136 100"/><circle cx="150" cy="95" r="7"/></svg><span>Pay</span>';
   var els=document.querySelectorAll('[data-wm]'); for(var i=0;i<els.length;i++){ els[i].innerHTML=WM; els[i].setAttribute('aria-label','FoxyPay'); }
 
-  // Simulador de custo. Taxa única da tabela pública; câmbio base pela PTAX de venda.
-  var CFG=window.FOXYPAY||{}, PR=CFG.pricing||{}, CT=CFG.content||{};
-  // Tudo vem de window.FOXYPAY.pricing (nada de preço hardcoded aqui). Dinheiro em centavos, câmbio em E8.
-  var P={ feeTable:PR.fee_table, feeBeta:PR.fee_beta, acctExtra:PR.usd_account_extra, ach:PR.ach_usd, wire:PR.wire_usd,
-          ref:Math.round((PR.ref_rate||5.42)*1e8), bankSpread:PR.bank_spread, bankIof:PR.bank_iof, bankFee:Math.round((PR.bank_fee_brl||0)*100), iof:PR.iof };
-  var IOF_ON = CT.iofMode==='bp38', PLAN='table';
+  // Simulador de custo. Tudo vem de config.js (window.FOXYPAY): taxa, rotas, destinos e banco; nada de preço aqui.
+  // Dinheiro em centavos, câmbio em E8. principal = US$ × câmbio; taxa = principal × taxa do plano;
+  // liquidação = principal × % da rota + fixo em US$ × câmbio (zero na carteira); total = soma; custo por dólar = total ÷ US$.
+  var CFG=window.FOXYPAY||{}, PR=CFG.pricing||{}, RT=CFG.routes||{}, DS=CFG.destinations||{}, BK=CFG.bank||{}, HOLD=CFG.hold||null, CT=CFG.content||{};
+  var REF=Math.round((PR.ref_rate||5.42)*1e8), PLAN='table', DEST=null, ROUTE=null;
+  var BANK_FEE=Math.round((BK.fee_brl||0)*100);
   function brl(c){ return 'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function pct(f){ return (f*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})+'%'; }
+  function brl0(c){ return 'R$ '+Math.round(c/100).toLocaleString('pt-BR'); }
+  function pct(f){ return (Math.round(f*1e6)/1e4).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'; }
+  function usdFix(n){ return 'US$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function perUsd(c,usdC){ return 'R$ '+(c/usdC).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}); }
   function parseUsd(s){ s=String(s).replace(/[^\d,.]/g,''); if(s.indexOf(',')>-1){ s=s.replace(/\./g,'').replace(',','.'); } else if((s.match(/\./g)||[]).length>1){ s=s.replace(/\./g,''); } var n=parseFloat(s); return isNaN(n)?0:Math.round(n*100); }
   function fmtUsd(c){ return (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   var $=function(id){return document.getElementById(id)};
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];}); }
+  var EST='<span class="est">estimativa, sujeita a confirmação</span>';
+
+  // Rotas e destinos
+  function routesOf(d){ return ((DS[d]||{}).routes||[]).filter(function(k){ return RT[k]; }); }
+  function routeName(k,d){ return k==='wallet' ? RT[k].name+' ('+((DS[d]||{}).asset||'stablecoin')+')' : RT[k].name; }
+  function routeFee(k){ var r=RT[k]; return (r.pct||r.fixed_usd) ? pct(r.pct||0)+' + '+usdFix(r.fixed_usd||0) : 'sem tarifa'; }
+  function indicated(d){ // "carteira (USDT) ou conta em dólar por SWIFT"
+    var ks=routesOf(d), parts=[], bank=[];
+    ks.forEach(function(k){ if(k==='wallet') parts.push('carteira ('+((DS[d]||{}).asset||'stablecoin')+')'); else bank.push(RT[k].name); });
+    if(bank.length) parts.push('conta em dólar por '+bank.join(' ou '));
+    return parts.join(' ou ');
+  }
+  function buildDest(){
+    var sel=$('dest'), order=CFG.destination_order||Object.keys(DS), cur=sel.value;
+    sel.innerHTML=order.filter(function(d){return DS[d];}).map(function(d){ return '<option value="'+d+'">'+esc(DS[d].name)+'</option>'; }).join('');
+    sel.value= DS[cur] ? cur : order[0]; DEST=sel.value;
+  }
+  function buildRoutes(){
+    var ks=routesOf(DEST); if(ks.indexOf(ROUTE)<0) ROUTE=ks[0];
+    $('route').innerHTML=ks.map(function(k){
+      return '<button type="button" data-r="'+k+'" aria-pressed="'+(k===ROUTE)+'"><b>'+esc(routeName(k,DEST))+'</b><span>'+esc(RT[k].eta)+'</span></button>';
+    }).join('');
+  }
+  function setRoute(k){ ROUTE=k; var bs=$('route').querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-r')===k?'true':'false'); calc(); }
+
   // Câmbio base, em cascata: digitado pelo cliente → PTAX de venda (nosso servidor, cache de 15 min) → mercado ao vivo → referência.
   var PTAX=null, MKT=null, OWN=null;
-  function rateNow(){ return OWN || (PTAX&&PTAX.rate) || (MKT&&MKT.rate) || P.ref; }
+  function rateNow(){ return OWN || (PTAX&&PTAX.rate) || (MKT&&MKT.rate) || REF; }
   function hhmm(d){ return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
   function showSrc(){
     var rs=$('o-rate-src'); if(!rs) return;
@@ -679,36 +726,73 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   }
   function fmtRate4(e8){ return (e8/1e8).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4}); }
   function parseRate(s){ s=String(s).replace(/[^\d,.]/g,'').replace(',','.'); var n=parseFloat(s); return (n>0.5&&n<50)?Math.round(n*1e8):0; }
-  function quote(usd,dest,rate){
-    var base=Math.round(usd*rate/1e8), fee=PLAN==='beta'?P.feeBeta:P.feeTable, tk=Math.round(base*fee);
-    var fixedUsd= dest==='ach'?P.ach : dest==='wire'?P.wire : 0;
-    var net= fixedUsd ? Math.round(base*P.acctExtra)+Math.round(fixedUsd*100*rate/1e8) : 0;
-    var iof=IOF_ON?Math.round(base*P.iof):0, total=base+tk+net+iof;
-    // banco: estimativa de mercado (spread + IOF + tarifa) sobre o mesmo câmbio base
-    var bank=base+Math.round(base*P.bankSpread)+Math.round(base*P.bankIof)+P.bankFee;
-    return {rate:rate, fee:fee, tk:tk, net:net, fixedUsd:fixedUsd, iof:iof, total:total, bank:bank};
+
+  function quote(usd,rate){
+    var r=RT[ROUTE]||{pct:0,fixed_usd:0};
+    var base=Math.round(usd*rate/1e8), fee=PLAN==='beta'?PR.fee_beta:PR.fee_table, tk=Math.round(base*fee);
+    var liq=Math.round(base*(r.pct||0))+Math.round((r.fixed_usd||0)*100*rate/1e8);
+    // banco: principal × (1 + spread) + tarifa fixa, sem IOF (a FoxyPay também é simulada sem IOF)
+    function bank(sp){ return base+Math.round(base*sp)+BANK_FEE; }
+    return {rate:rate, base:base, fee:fee, tk:tk, liq:liq, total:base+tk+liq, bank:bank(BK.spread), bankMin:bank(BK.spread_min), bankMax:bank(BK.spread_max)};
   }
-  function render(r){
+  function render(r,usd){
     var rateEl=$('o-rate'); if(document.activeElement!==rateEl) rateEl.value=fmtRate4(r.rate);
+    var rt=RT[ROUTE]||{};
+    $('o-prin').textContent=brl(r.base); $('o-prin-d').textContent='US$ '+fmtUsd(usd)+' × '+fmtRate4(r.rate);
     $('o-tk-p').textContent=pct(r.fee); $('o-tk').textContent=brl(r.tk);
-    $('o-net-k').textContent= r.fixedUsd ? 'Tarifa de destino ('+pct(P.acctExtra)+' + US$ '+r.fixedUsd.toLocaleString('pt-BR',{maximumFractionDigits:2})+')' : 'Tarifa de destino';
-    $('o-net').textContent= r.fixedUsd ? brl(r.net) : 'incluída';
-    $('o-iof').textContent= CT.iofMode==='pending' ? 'na cotação' : CT.iofMode==='none' ? 'não incide' : brl(r.iof);
-    var cmp=$('cmp-iof'); if(cmp) cmp.textContent= CT.iofMode==='bp38' ? '0,38%, recolhido e discriminado' : CT.iofMode==='none' ? 'não incide nesta modalidade' : 'conforme legislação vigente, exibido na cotação';
+    $('o-liq-d').innerHTML= ROUTE==='wallet' ? 'carteira: sem tarifa' : esc(rt.name)+': '+esc(routeFee(ROUTE))+(rt.provisional?' '+EST:'');
+    $('o-liq').textContent=brl(r.liq);
     $('o-total').textContent=brl(r.total);
-    // VET equivalente: total em reais ÷ dólares; banco pela estimativa de mercado ou pelo VET que o cliente informar
-    var usd=inputs().usd/100, vet=r.total/100/usd, ownVet=parseRate($('o-own').value), bankVet= ownVet ? ownVet/1e8 : r.bank/100/usd, bankTotal= ownVet ? Math.round(usd*100*ownVet/1e8) : r.bank;
-    $('o-vet').textContent='R$ '+vet.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4});
-    $('o-bank-vet').textContent='R$ '+bankVet.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4});
-    $('o-bank-k').textContent= ownVet ? 'Seu banco' : 'Banco, estimativa de mercado';
-    $('o-bank').textContent=brl(bankTotal);
-    var save=bankTotal-r.total, perUsd=Math.abs(bankVet-vet);
-    $('o-diff').innerHTML='R$ '+perUsd.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+(save>=0?' a menos':' a mais')+' por dólar · <span id="o-save">'+brl(Math.round(Math.abs(save)/10000)*10000).replace(',00','')+'</span> no total';
-    $('o-diff').style.color= save>=0 ? 'var(--musgo)' : 'var(--crit)';
+    $('o-cpd').textContent=perUsd(r.total,usd);
+    // banco: faixa de spread (padrão no meio) ou o VET que o cliente informar
+    var own=parseRate($('o-own').value), diff=$('o-diff'), tail=' · estimativa, não é cotação';
+    if(own){
+      var bt=Math.round(usd*own/1e8), sv=bt-r.total;
+      $('o-bank-k').textContent='Seu banco'; $('o-bank-vet').textContent=perUsd(bt,usd);
+      diff.textContent=(sv>=0?'Economia estimada de '+brl0(sv):'Custo '+brl0(-sv)+' acima')+' com o seu banco'+tail;
+      diff.style.color= sv>=0 ? 'var(--musgo)' : 'var(--crit)';
+    } else {
+      var lo=r.bankMin-r.total, hi=r.bankMax-r.total;
+      $('o-bank-k').textContent='Banco, estimativa ('+pct(BK.spread)+' + '+brl0(BANK_FEE)+')'; $('o-bank-vet').textContent=perUsd(r.bank,usd);
+      diff.textContent= hi>0 ? 'Economia estimada de '+brl0(Math.max(0,lo))+' a '+brl0(hi)+' · spread de banco de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+tail : 'Sem economia estimada nesta faixa de spread'+tail;
+      diff.style.color= hi>0 ? 'var(--musgo)' : 'var(--crit)';
+    }
+    $('route-hint').textContent='Para '+DS[DEST].name+': '+indicated(DEST)+' · prazo típico: '+(rt.eta||'')+(rt.provisional?' · tarifa estimada, sujeita a confirmação':'');
+    $('o-hold').hidden= !(HOLD && usd>HOLD.above_usd*100);
   }
-  function inputs(){ var usd=parseUsd($('usd').value); if(usd<100){usd=100;} return {usd:usd, dest:$('dest').value}; }
-  function calc(){ var i=inputs(); render(quote(i.usd,i.dest,rateNow())); showSrc(); }
-  function refresh(){ calc(); }
+  function inputs(){ var usd=parseUsd($('usd').value); if(usd<100){usd=100;} return usd; }
+  function calc(){ var usd=inputs(); render(quote(usd,rateNow()),usd); showSrc(); }
+  var refresh=calc;
+
+  // Textos lidos do config: taxas, dias de beta, aviso de retenção, nota do banco
+  function bindStatic(){
+    var q=function(sel,fn){ var els=document.querySelectorAll(sel); for(var i=0;i<els.length;i++) fn(els[i]); };
+    q('[data-fee]',function(el){ el.textContent=pct(el.getAttribute('data-fee')==='beta'?PR.fee_beta:PR.fee_table); });
+    q('[data-beta-days]',function(el){ el.textContent=PR.beta_days; });
+    q('[data-hold]',function(el){ el.textContent= HOLD ? HOLD.text : ''; });
+    $('o-legal').textContent='Banco: estimativa, não é cotação, com spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' (padrão '+pct(BK.spread)+') e tarifa de '+brl0(BANK_FEE)+'. Sem IOF nos dois lados; se houver IOF, ele aparece na cotação. Cotação travada enquanto você paga o Pix.';
+  }
+  // Tabela de tarifas por rota
+  function buildRates(){
+    var tb=$('rates-body'); if(!tb) return;
+    var dorder=CFG.destination_order||Object.keys(DS);
+    tb.innerHTML=(CFG.route_order||Object.keys(RT)).filter(function(k){return RT[k];}).map(function(k){
+      var r=RT[k], ds=dorder.filter(function(d){ return routesOf(d).indexOf(k)>-1; }).map(function(d){ return DS[d].name+(k==='wallet'&&DS[d].asset?' ('+DS[d].asset+')':''); });
+      return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.kind)+'</small></td><td><span class="fee">'+esc(routeFee(k))+'</span>'+(r.provisional?'<small>'+EST+'</small>':'')+'</td><td>'+esc(r.eta)+'</td><td>'+esc(ds.join(', ')||'—')+'</td></tr>';
+    }).join('');
+  }
+  // Comparação: principal de exemplo na rota carteira, banco como faixa de spread
+  function buildCmp(){
+    var el=$('cmp-card'), ex=CFG.example||{}; if(!el||!ex.principal_brl) return;
+    var P=Math.round(ex.principal_brl*100), lo=Math.round(P*BK.spread_min)+BANK_FEE, hi=Math.round(P*BK.spread_max)+BANK_FEE;
+    var fx=Math.round(P*PR.fee_table), fxb=Math.round(P*PR.fee_beta), diy=Math.round((ex.diy_cost_brl||0)*100), w=function(c){ return (Math.round(c/hi*1000)/10)+'%'; };
+    el.innerHTML='<div class="top"><b>'+brl0(P).replace(/\.000$/,' mil')+' para a carteira do fornecedor</b><span>custo além do principal</span></div>'
+      +'<div class="brow"><div class="l"><b>Banco</b><span class="v">'+brl0(lo)+' a '+brl0(hi)+'</span></div><div class="track"><i class="rng" style="margin-left:'+w(lo)+';width:'+(100-parseFloat(w(lo)))+'%"></i></div><small><span>estimativa, não é cotação · spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' + '+brl0(BANK_FEE)+'</span><span>prazo do banco varia</span></small></div>'
+      +'<div class="brow fx"><div class="l"><b>FoxyPay</b><span class="v">'+brl0(fx)+'</span></div><div class="track"><i style="width:'+w(fx)+'"></i></div><small><span>'+brl0(fxb)+' no beta · com comprovante · minutos na rota carteira</span></small></div>'
+      +(diy?'<div class="brow"><div class="l"><b>Por conta própria</b><span class="v">≈ '+brl0(diy)+'</span></div><div class="track"><i style="width:'+w(diy)+'"></i></div><small><span>sem CNPJ, sem invoice, sem comprovante</span></small></div>':'')
+      +'<p class="legal" style="margin-top:14px">Sem IOF nos dois lados; se houver IOF, ele aparece na cotação. Conta em dólar soma a tarifa de liquidação da rota. Prazos de banco e de conta própria variam.</p>';
+  }
+
   function withTimeout(p,ms){ return Promise.race([p, new Promise(function(_,rej){ setTimeout(function(){rej(new Error('timeout'))},ms); })]); }
   function fromMarket(){
     if(!CFG.fx) return Promise.reject(new Error('sem fx'));
@@ -728,13 +812,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   function debounced(){ clearTimeout(timer); timer=setTimeout(refresh,400); calc(); }
   usdEl.addEventListener('input',debounced);
   usdEl.addEventListener('blur',function(){ var c=parseUsd(usdEl.value); if(c<100)c=100; usdEl.value=fmtUsd(c); refresh(); });
-  $('dest').addEventListener('change',refresh);
+  $('dest').addEventListener('change',function(){ DEST=this.value; ROUTE=null; buildRoutes(); calc(); });
+  $('route').addEventListener('click',function(e){ var b=e.target.closest('button[data-r]'); if(b) setRoute(b.getAttribute('data-r')); });
   $('o-rate').addEventListener('change',function(){ OWN=parseRate(this.value)||null; refresh(); });
   function setPlan(p){ PLAN=p; $('o-plan-t').setAttribute('aria-pressed',p==='table'?'true':'false'); $('o-plan-b').setAttribute('aria-pressed',p==='beta'?'true':'false'); calc(); }
   $('o-plan-t').addEventListener('click',function(){ setPlan('table'); });
   $('o-plan-b').addEventListener('click',function(){ setPlan('beta'); });
   $('o-own').addEventListener('input',function(){ calc(); });
-  // tooltip do VET: abre no clique/toque (title nativo não funciona no celular), fecha fora ou com Esc
+  // tooltip do custo por dólar: abre no clique/toque (title nativo não funciona no celular), fecha fora ou com Esc
   var tipBtn=$('vet-tip-btn'), tipBox=$('vet-tip');
   function setTip(open){ tipBox.hidden=!open; tipBtn.setAttribute('aria-expanded', open?'true':'false'); }
   tipBtn.addEventListener('click',function(e){ e.preventDefault(); setTip(tipBox.hidden); });
@@ -742,7 +827,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') setTip(false); });
   var chips=document.querySelectorAll('.chip'); for(var j=0;j<chips.length;j++){ chips[j].addEventListener('click',function(e){ e.preventDefault(); usdEl.value=fmtUsd(parseInt(this.getAttribute('data-v'),10)*100); refresh(); }); }
   if(CT.guiaContabilUrl){ var g=document.getElementById('guia-contabil'); if(g) g.innerHTML='Guia contábil e fiscal desta modalidade, com contador e jurídico: <a href="'+CT.guiaContabilUrl+'">abrir o guia</a>.'; }
-  calc(); loadRate();
+  bindStatic(); buildDest(); buildRoutes(); buildRates(); buildCmp(); calc(); loadRate();
   // a PTAX muda por boletim; o servidor guarda 15 min, então buscar de novo a cada 15 min basta
   setInterval(function(){ if(document.visibilityState==='visible') loadRate(); },15*60000);
 
