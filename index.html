@@ -129,14 +129,11 @@ nav.top .acts{display:flex;gap:8px;align-items:center}
 .inp span{color:var(--muted);font-weight:500;font-family:"IBM Plex Mono",monospace;font-size:.9rem}
 .inp input,.inp select{border:0;background:transparent;color:var(--ink);font:inherit;font-family:"IBM Plex Mono",monospace;font-size:1.1rem;width:100%;outline:none;font-variant-numeric:tabular-nums;min-width:0}
 .inp select{font-family:"Figtree",sans-serif;font-size:.95rem}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
 .seg{margin-left:auto;display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:2px}
 .seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible{outline:2px solid var(--ruiva);outline-offset:1px}
 .fees dd small{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
-.chip{border:1px solid var(--line-2);background:transparent;color:var(--ink-2);border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;cursor:pointer;font-family:"IBM Plex Mono",monospace}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
 .qrow{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:center}
 .qrow .k{color:var(--ink-2)}
 .qrow .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
@@ -154,22 +151,12 @@ nav.top .acts{display:flex;gap:8px;align-items:center}
 .vet .row.cmp{margin-top:6px}
 .vet .row.cmp .v{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.92rem;color:var(--ink-2)}
 .vet .diff{margin-top:6px;font-size:.8rem;color:var(--musgo);font-weight:600}
-.vet .own{margin-top:10px;display:flex;gap:8px;align-items:center;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
-.vet .own input{width:96px;border:1px solid var(--line-2);border-radius:8px;padding:4px 8px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;background:var(--surface);color:var(--ink)}
 .tip{display:inline-flex;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);background:transparent;font:inherit;font-size:.66rem;font-weight:700;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}
 .tip[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tipbox{margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--ink-2);line-height:1.45}
 .sim .btn{width:100%;margin-top:14px}
-.route{margin-bottom:12px}
-.route .lbl{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-family:"Gabarito",sans-serif}
-.rseg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.rseg button{flex:1 1 0;min-width:84px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px;line-height:1.25}
-.rseg button b{font-size:.86rem;font-weight:600}
-.rseg button span{font-size:.72rem;color:var(--muted)}
-.rseg button:hover{border-color:var(--ink-2)}
-.rseg button[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.rseg button:focus-visible{outline:2px solid var(--ruiva);outline-offset:2px}
-.rhint{margin-top:6px;font-size:.76rem;color:var(--muted)}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 10px}
+.opts .seg{margin-left:0}
 .est{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--mel-soft);color:var(--mel-ink);font-family:"Figtree",sans-serif;font-size:.68rem;font-weight:600;white-space:nowrap;vertical-align:1px}
 .hold{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--mel-soft);color:var(--ink-2);font-size:.78rem;line-height:1.4}
 .rates{margin-top:20px;padding:20px 24px 18px}
@@ -413,40 +400,31 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
           <div class="inrow">
             <div class="field">
               <label for="usd">Ao fornecedor</label>
-              <div class="inp"><span>USD</span><input id="usd" inputmode="decimal" value="10.000,00" aria-describedby="usdhelp"></div>
+              <div class="inp"><span>USD</span><input id="usd" inputmode="decimal" value="10.000,00"></div>
             </div>
             <div class="field">
               <label for="dest">Destino</label>
               <div class="inp"><select id="dest"><option value="cn">China continental</option><option value="hk">Hong Kong</option><option value="us">Estados Unidos</option></select></div>
             </div>
           </div>
-          <div class="route">
-            <span class="lbl" id="route-lbl">Como o fornecedor recebe</span>
-            <div class="rseg" id="route" role="group" aria-labelledby="route-lbl"></div>
-            <p class="rhint" id="route-hint" aria-live="polite"></p>
-          </div>
-          <div class="chips" id="usdhelp" aria-label="Valores rápidos">
-            <button class="chip" data-v="2500">2.500</button>
-            <button class="chip" data-v="10000">10.000</button>
-            <button class="chip" data-v="25000">25.000</button>
+          <div class="opts">
+            <span class="seg" id="route" role="group" aria-label="Como o fornecedor recebe"></span>
             <span class="seg" role="group" aria-label="Preço"><button type="button" id="o-plan-t" aria-pressed="true">Tabela <span data-fee="table">0,8%</span></button><button type="button" id="o-plan-b" aria-pressed="false">Beta <span data-fee="beta">0,4%</span></button></span>
           </div>
-          <div class="qrow"><span class="k">Câmbio base<small id="o-rate-src">PTAX de venda, sem taxa · carregando…</small></span><input id="o-rate" inputmode="decimal" value="5,4200" aria-label="Câmbio base, editável"></div>
-          <div class="qrow"><span class="k">Principal<small id="o-prin-d">US$ × câmbio base</small></span><span class="v num" id="o-prin">—</span></div>
-          <div class="qrow"><span class="k">Taxa FoxyPay (<span id="o-tk-p">0,8%</span>)<small>já inclui conversão e rede do parceiro</small></span><span class="v num" id="o-tk">—</span></div>
-          <div class="qrow"><span class="k">Tarifa de liquidação<small id="o-liq-d">carteira: sem tarifa</small></span><span class="v num" id="o-liq">—</span></div>
-          <div class="qrow total"><span class="k">Total debitado via Pix</span><span class="v num" id="o-total">—</span></div>
+          <div class="qrow"><span class="k">Câmbio base<small id="o-rate-src">PTAX de venda · carregando…</small></span><input id="o-rate" inputmode="decimal" value="5,4200" aria-label="Câmbio base, editável"></div>
+          <div class="qrow"><span class="k">Principal</span><span class="v num" id="o-prin">—</span></div>
+          <div class="qrow"><span class="k">Taxa FoxyPay <span id="o-tk-p">0,8%</span></span><span class="v num" id="o-tk">—</span></div>
+          <div class="qrow"><span class="k">Tarifa de liquidação<small id="o-liq-d">Carteira · minutos</small></span><span class="v num" id="o-liq">—</span></div>
+          <div class="qrow total"><span class="k">Total via Pix</span><span class="v num" id="o-total">—</span></div>
           <div class="vet" id="vetbox">
             <div class="row"><span class="k">Custo por dólar <button type="button" class="tip" id="vet-tip-btn" aria-expanded="false" aria-controls="vet-tip" aria-label="O que é o custo por dólar">?</button></span><span class="v num" id="o-cpd">—</span></div>
             <p class="tipbox" id="vet-tip" hidden>Total em reais dividido pelos dólares entregues, com tudo incluído: é o VET equivalente. Calculado como o VET da operação de câmbio, para você comparar direto. Neste trilho não há contrato de câmbio bancário; a execução é por prestador de serviços de ativos virtuais parceiro.</p>
-            <div class="row cmp"><span class="k" id="o-bank-k">Banco, estimativa</span><span class="v num" id="o-bank-vet">—</span></div>
-            <div class="diff" id="o-diff">Economia estimada · estimativa, não é cotação</div>
-            <label class="own"><span>VET do seu banco (opcional):</span><input id="o-own" inputmode="decimal" placeholder="5,6500"></label>
+            <div class="row cmp"><span class="k">Banco</span><span class="v num" id="o-bank-vet">—</span></div>
+            <div class="diff" id="o-diff"></div>
           </div>
           <p class="hold" id="o-hold" hidden data-hold></p>
-          <span id="o-bank" hidden></span>
           <a class="btn" href="https://app.foxypay.com.br/criar-conta">Pedir acesso para pagar</a>
-          <p class="legal" id="o-legal">Banco: estimativa, não é cotação. Sem IOF nos dois lados; se houver IOF, ele aparece na cotação. Cotação travada enquanto você paga o Pix.</p>
+          <p class="legal" id="o-legal">Banco: estimativa, não é cotação. Sem IOF nos dois lados.</p>
         </div>
       </div>
     </div>
@@ -708,7 +686,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   function buildRoutes(){
     var ks=routesOf(DEST); if(ks.indexOf(ROUTE)<0) ROUTE=ks[0];
     $('route').innerHTML=ks.map(function(k){
-      return '<button type="button" data-r="'+k+'" aria-pressed="'+(k===ROUTE)+'"><b>'+esc(routeName(k,DEST))+'</b><span>'+esc(RT[k].eta)+'</span></button>';
+      return '<button type="button" data-r="'+k+'" aria-pressed="'+(k===ROUTE)+'">'+esc(RT[k].name)+'</button>';
     }).join('');
   }
   function setRoute(k){ ROUTE=k; var bs=$('route').querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-r')===k?'true':'false'); calc(); }
@@ -720,7 +698,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   function showSrc(){
     var rs=$('o-rate-src'); if(!rs) return;
     rs.textContent= OWN ? 'informado por você'+(PTAX?' · PTAX venda '+fmtRate4(PTAX.rate):'')
-      : PTAX ? 'PTAX de venda, sem taxa · boletim '+hhmm(PTAX.at)
+      : PTAX ? 'PTAX de venda · '+hhmm(PTAX.at)
       : MKT ? 'mercado ao vivo · PTAX indisponível'
       : 'câmbio de referência';
   }
@@ -738,26 +716,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   function render(r,usd){
     var rateEl=$('o-rate'); if(document.activeElement!==rateEl) rateEl.value=fmtRate4(r.rate);
     var rt=RT[ROUTE]||{};
-    $('o-prin').textContent=brl(r.base); $('o-prin-d').textContent='US$ '+fmtUsd(usd)+' × '+fmtRate4(r.rate);
+    $('o-prin').textContent=brl(r.base);
     $('o-tk-p').textContent=pct(r.fee); $('o-tk').textContent=brl(r.tk);
-    $('o-liq-d').innerHTML= ROUTE==='wallet' ? 'carteira: sem tarifa' : esc(rt.name)+': '+esc(routeFee(ROUTE))+(rt.provisional?' '+EST:'');
-    $('o-liq').textContent=brl(r.liq);
+    $('o-liq-d').textContent=routeName(ROUTE,DEST)+' · '+(rt.eta||'');
+    $('o-liq').textContent= ROUTE==='wallet' ? 'sem tarifa' : brl(r.liq)+(rt.provisional?'*':'');
     $('o-total').textContent=brl(r.total);
     $('o-cpd').textContent=perUsd(r.total,usd);
-    // banco: faixa de spread (padrão no meio) ou o VET que o cliente informar
-    var own=parseRate($('o-own').value), diff=$('o-diff'), tail=' · estimativa, não é cotação';
-    if(own){
-      var bt=Math.round(usd*own/1e8), sv=bt-r.total;
-      $('o-bank-k').textContent='Seu banco'; $('o-bank-vet').textContent=perUsd(bt,usd);
-      diff.textContent=(sv>=0?'Economia estimada de '+brl0(sv):'Custo '+brl0(-sv)+' acima')+' com o seu banco'+tail;
-      diff.style.color= sv>=0 ? 'var(--musgo)' : 'var(--crit)';
-    } else {
-      var lo=r.bankMin-r.total, hi=r.bankMax-r.total;
-      $('o-bank-k').textContent='Banco, estimativa ('+pct(BK.spread)+' + '+brl0(BANK_FEE)+')'; $('o-bank-vet').textContent=perUsd(r.bank,usd);
-      diff.textContent= hi>0 ? 'Economia estimada de '+brl0(Math.max(0,lo))+' a '+brl0(hi)+' · spread de banco de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+tail : 'Sem economia estimada nesta faixa de spread'+tail;
-      diff.style.color= hi>0 ? 'var(--musgo)' : 'var(--crit)';
-    }
-    $('route-hint').textContent='Para '+DS[DEST].name+': '+indicated(DEST)+' · prazo típico: '+(rt.eta||'')+(rt.provisional?' · tarifa estimada, sujeita a confirmação':'');
+    // banco: faixa de spread; o valor por dólar mostrado é o do spread padrão
+    var lo=r.bankMin-r.total, hi=r.bankMax-r.total, diff=$('o-diff');
+    $('o-bank-vet').textContent=perUsd(r.bank,usd);
+    diff.textContent= hi>0 ? 'Economia de '+brl0(Math.max(0,lo))+' a '+brl0(hi) : 'Sem economia estimada frente ao banco';
+    diff.style.color= hi>0 ? 'var(--musgo)' : 'var(--crit)';
+    $('o-legal').textContent='Banco: estimativa, não é cotação, com spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' (padrão '+pct(BK.spread)+') e tarifa de '+brl0(BANK_FEE)+'. Sem IOF nos dois lados.'+(rt.provisional?' *Tarifa '+rt.name+' estimada, sujeita a confirmação.':'');
     $('o-hold').hidden= !(HOLD && usd>HOLD.above_usd*100);
   }
   function inputs(){ var usd=parseUsd($('usd').value); if(usd<100){usd=100;} return usd; }
@@ -770,7 +740,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
     q('[data-fee]',function(el){ el.textContent=pct(el.getAttribute('data-fee')==='beta'?PR.fee_beta:PR.fee_table); });
     q('[data-beta-days]',function(el){ el.textContent=PR.beta_days; });
     q('[data-hold]',function(el){ el.textContent= HOLD ? HOLD.text : ''; });
-    $('o-legal').textContent='Banco: estimativa, não é cotação, com spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' (padrão '+pct(BK.spread)+') e tarifa de '+brl0(BANK_FEE)+'. Sem IOF nos dois lados; se houver IOF, ele aparece na cotação. Cotação travada enquanto você paga o Pix.';
   }
   // Tabela de tarifas por rota
   function buildRates(){
@@ -818,14 +787,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
   function setPlan(p){ PLAN=p; $('o-plan-t').setAttribute('aria-pressed',p==='table'?'true':'false'); $('o-plan-b').setAttribute('aria-pressed',p==='beta'?'true':'false'); calc(); }
   $('o-plan-t').addEventListener('click',function(){ setPlan('table'); });
   $('o-plan-b').addEventListener('click',function(){ setPlan('beta'); });
-  $('o-own').addEventListener('input',function(){ calc(); });
   // tooltip do custo por dólar: abre no clique/toque (title nativo não funciona no celular), fecha fora ou com Esc
   var tipBtn=$('vet-tip-btn'), tipBox=$('vet-tip');
   function setTip(open){ tipBox.hidden=!open; tipBtn.setAttribute('aria-expanded', open?'true':'false'); }
   tipBtn.addEventListener('click',function(e){ e.preventDefault(); setTip(tipBox.hidden); });
   document.addEventListener('click',function(e){ if(!tipBox.hidden && !tipBox.contains(e.target) && e.target!==tipBtn) setTip(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') setTip(false); });
-  var chips=document.querySelectorAll('.chip'); for(var j=0;j<chips.length;j++){ chips[j].addEventListener('click',function(e){ e.preventDefault(); usdEl.value=fmtUsd(parseInt(this.getAttribute('data-v'),10)*100); refresh(); }); }
   if(CT.guiaContabilUrl){ var g=document.getElementById('guia-contabil'); if(g) g.innerHTML='Guia contábil e fiscal desta modalidade, com contador e jurídico: <a href="'+CT.guiaContabilUrl+'">abrir o guia</a>.'; }
   bindStatic(); buildDest(); buildRoutes(); buildRates(); buildCmp(); calc(); loadRate();
   // a PTAX muda por boletim; o servidor guarda 15 min, então buscar de novo a cada 15 min basta
