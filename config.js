@@ -22,7 +22,7 @@ window.FOXYPAY = {
     wallet:  { name: "Carteira", kind: "Stablecoin na carteira do fornecedor", pct: 0,      fixed_usd: 0,    eta: "minutos" },
     ach:     { name: "ACH",      kind: "Conta em dólar",                       pct: 0.0015, fixed_usd: 0.75, eta: "1 a 2 dias úteis" },
     fedwire: { name: "Fedwire",  kind: "Conta em dólar",                       pct: 0.0015, fixed_usd: 17,   eta: "mesmo dia útil" },
-    swift:   { name: "SWIFT",    kind: "Conta em dólar",                       pct: 0.0015, fixed_usd: 30,   eta: "1 a 3 dias úteis", provisional: true }
+    swift:   { name: "SWIFT",    kind: "Conta em dólar",                       pct: 0.0015, fixed_usd: 32,   eta: "1 a 3 dias úteis", provisional: true }
   },
   route_order: ["wallet", "ach", "fedwire", "swift"],
 
