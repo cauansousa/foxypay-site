@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FoxyPay · Esperto é ver o custo antes de pagar</title>
-<meta name="description" content="Pagamento internacional para importadores. Pague fornecedores na China e nos EUA com o custo inteiro na tela antes do Pix e comprovante completo no fim.">
+<meta name="description" content="Pagamento internacional para importadores. Pague fornecedores na China e nos EUA com câmbio, taxa e tarifa da rota na tela antes do Pix e comprovante completo no fim.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://foxypay.com.br/">
 <meta name="theme-color" content="#F6F4F1" media="(prefers-color-scheme: light)">
@@ -381,13 +381,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
     <div>
       <span class="badge"><b>Beta</b> Pagamento internacional para importadores</span>
       <h1>Esperto é ver o custo antes de pagar.</h1>
-      <p class="sub">Pague fornecedores na China e nos EUA em reais, por Pix. O custo inteiro aparece na tela antes de você confirmar.</p>
+      <p class="sub">Pague fornecedores na China e nos EUA em reais, por Pix. Câmbio, taxa e tarifa da rota aparecem na tela antes de você confirmar.</p>
       <div class="cta">
         <a class="btn" href="https://app.foxypay.com.br/criar-conta">Pedir acesso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#custos">Ver preços</a>
       </div>
       <dl class="facts">
-        <div><dt class="num" data-fee="table">0,8%</dt><dd>taxa única sobre a PTAX</dd></div>
+        <div><dt class="num" data-fee="table">0,8%</dt><dd>Taxa FoxyPay sobre a PTAX, mais a tarifa da rota</dd></div>
         <div><dt class="num">R$ 0</dt><dd>de mensalidade</dd></div>
         <div><dt>Minutos</dt><dd>na rota carteira; prazo bancário na conta em dólar</dd></div>
       </dl>
@@ -424,7 +424,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
           </div>
           <p class="hold" id="o-hold" hidden data-hold></p>
           <a class="btn" href="https://app.foxypay.com.br/criar-conta">Pedir acesso para pagar</a>
-          <p class="legal" id="o-legal">Banco: estimativa, não é cotação. Sem IOF nos dois lados.</p>
+          <p class="legal" id="o-legal">Banco: estimativa, não é cotação. IOF fora da simulação nos dois lados; se houver, aparece na cotação.</p>
         </div>
       </div>
     </div>
@@ -433,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
 
 <div class="trust">
   <div class="wrap">
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span><b>Parceiro PSAV</b>Conversão e envio por [Parceiro PSAV], em processo de autorização no Banco Central</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span><b>Parceiro PSAV</b>Conversão e envio por prestador de serviços de ativos virtuais parceiro, em processo de autorização no Banco Central</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Pix em conta autorizada</b>Recebido por instituição de pagamento, nunca por nós</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Só CNPJ</b>2FA obrigatório e trilha de auditoria</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Comprovante verificável</b>Número e hash conferidos no site</span></div>
@@ -464,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
         <div><h3>Paga onde o fornecedor já recebe</h3><p>Carteira em dólar digital ou conta bancária em dólar.</p></div>
         <div class="ui" aria-hidden="true">
           <div class="r"><span class="cc">CN</span><span class="grow"><b>Conta em dólar · SWIFT</b><small>1 a 3 dias úteis</small></span></div>
-          <div class="r"><span class="cc">HK</span><span class="grow"><b>Carteira (USDT) ou SWIFT</b><small>minutos na carteira · 1 a 3 dias úteis</small></span></div>
+          <div class="r"><span class="cc">HK</span><span class="grow"><b>SWIFT; carteira (USDT) caso a caso</b><small>1 a 3 dias úteis</small></span></div>
           <div class="r"><span class="cc">US</span><span class="grow"><b>Carteira (USDC), ACH ou Fedwire</b><small>minutos · 1 a 2 dias úteis · mesmo dia</small></span></div>
           <div class="foot">Conta em yuan não está disponível.</div>
         </div>
@@ -517,7 +517,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
           <div><dt>Câmbio base</dt><dd>dólar × PTAX de venda do Banco Central, sem taxa</dd></div>
           <div><dt>Taxa FoxyPay</dt><dd><span class="mono" data-fee="table">0,8%</span> · <span class="mono" data-fee="beta">0,4%</span> no beta, por <span data-beta-days>90</span> dias<small>sobre o principal, já com conversão e rede do parceiro</small></dd></div>
           <div><dt>Tarifa de liquidação</dt><dd>sem tarifa na rota carteira<small>conta em dólar por ACH, Fedwire ou SWIFT: tarifa por rota, na tabela abaixo</small></dd></div>
-          <div><dt>IOF</dt><dd id="cmp-iof">conforme legislação vigente, exibido na cotação</dd></div>
+          <div><dt>IOF</dt><dd id="cmp-iof">fora da simulação; se houver, aparece na cotação</dd></div>
           <div><dt>Total debitado</dt><dd>a soma, com o custo por dólar logo abaixo</dd></div>
         </dl>
       </div>
@@ -538,18 +538,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
         <div class="h"><span class="wm" data-wm></span><span class="n">Comprovante<b>FXP-2026-004182</b></span></div>
         <div class="k3">
           <div><span>Ao fornecedor</span><b class="num">US$ 10.000,00</b></div>
-          <div><span>Debitado</span><b class="num">R$ 54.633,60</b></div>
-          <div><span>Custo</span><b class="num">R$ 433,60</b></div>
+          <div><span>Debitado</span><b class="num">R$ 54.888,34</b></div>
+          <div><span>Custo</span><b class="num">R$ 688,34</b></div>
         </div>
         <div class="kv">
           <div><span>Pagador</span><b>Loja Norte Importados Ltda.</b></div>
           <div><span>Fornecedor</span><b>Shenzhen Huaxin Electronics</b></div>
-          <div><span>VET equivalente</span><b class="mono num">5,4634</b></div>
-          <div><span>Situação</span><b><span class="pill ok">Entregue · 7 min</span></b></div>
-          <div style="grid-column:1/-1"><span>Transação na rede</span><b class="hash">7f3a9c1e4b2d8a6f0e5c3b9d1a7f2e8c4b6d0a3f9e1c7b5d2a8f4e6c0b3d9a1f</b></div>
+          <div><span>Rota</span><b>Conta em dólar · SWIFT</b></div>
+          <div><span>Custo por dólar</span><b class="mono num">5,4888</b></div>
+          <div><span>Taxa e tarifa</span><b class="num">R$ 433,60 + R$ 254,74</b></div>
+          <div><span>Situação</span><b><span class="pill ok">Creditado · 2 dias úteis</span></b></div>
+          <div style="grid-column:1/-1"><span>Referência SWIFT (UETR)</span><b class="hash">6f1c2e8a-4b7d-4c3e-9a51-0d2f7b8e3c64</b></div>
         </div>
       </div>
-      <p class="legal" style="margin-top:10px">Exemplo ilustrativo.</p>
+      <p class="legal" style="margin-top:10px">Exemplo ilustrativo: US$ 10.000 à PTAX de 5,42, Taxa FoxyPay de 0,8% e SWIFT a 0,15% + US$ 32.</p>
     </div>
     <div id="contador">
       <p class="eyebrow">Para o financeiro e o contador</p>
@@ -560,7 +562,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Registro</b> pelo parceiro, finalidade "pagamento de importação".</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Verificação pública</b> em <a href="verificar/">foxypay.com.br/verificar</a>, por cinco anos.</span></li>
       </ul>
-      <p class="fxnote" id="fx-note-doc">O pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador em processo de autorização no Banco Central. Não há contrato de câmbio bancário. Se a sua contabilidade exige um, fale com a gente: estamos habilitando um segundo trilho com câmbio bancário.</p>
+      <p class="fxnote" id="fx-note-doc">O pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador em processo de autorização no Banco Central. Não há contrato de câmbio bancário. Se a sua contabilidade exige um, fale com a gente antes de pagar.</p>
       <p class="legal" style="margin-top:12px">Não damos parecer fiscal. <span id="guia-contabil">Guia contábil em preparação com contador e jurídico.</span></p>
     </div>
   </div>
@@ -575,7 +577,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><h3>Revisão automática</h3><p>Fornecedor novo, valor alto ou Pix diferente param antes de sair.</p></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Conta protegida</h3><p>2FA obrigatório, papéis por usuário e auditoria de cada ação.</p></div>
     </div>
-    <p class="disclose">Conversão e envio: <b>[Parceiro PSAV]</b>, em processo de autorização no Banco Central (Resoluções BCB 519, 520 e 521). Pix: <span id="ip-nome">instituição de pagamento parceira, informada na tela de pagamento</span>. A FoxyPay não recebe, custodia nem converte recursos dos clientes.</p>
+    <p class="disclose">Conversão e envio: <b>prestador de serviços de ativos virtuais parceiro</b>, em processo de autorização no Banco Central (Resoluções BCB 519, 520 e 521). Pix: <span id="ip-nome">instituição de pagamento parceira, informada na tela de pagamento</span>. A FoxyPay não recebe, custodia nem converte recursos dos clientes.</p>
   </div>
 </section>
 
@@ -587,9 +589,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <p>Outra dúvida? <a href="mailto:contato@foxypay.com.br">contato@foxypay.com.br</a></p>
     </div>
     <div class="faq">
-      <details open><summary>Como o fornecedor recebe?</summary><p>Pela rota que você escolhe na cotação. Carteira: stablecoin (USDT ou USDC) direto na carteira do fornecedor, em minutos. Conta em dólar: dólar na conta bancária dele, por ACH (1 a 2 dias úteis), Fedwire (mesmo dia útil) ou SWIFT (1 a 3 dias úteis). China continental: conta em dólar por SWIFT. Hong Kong: carteira (USDT) ou SWIFT. Estados Unidos: carteira (USDC), ACH ou Fedwire.</p></details>
-      <details><summary>O que é cotação travada?</summary><p>Ao confirmar, a cotação fica fixa e o Pix sai com o valor exato. O prazo para pagar aparece na tela. Pix dentro do prazo, custo garantido; fora dele, a cotação expira e nada é cobrado.</p></details>
-      <details><summary>Tem contrato de câmbio?</summary><p id="fx-note-faq">Não. Neste trilho o pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador em processo de autorização no Banco Central. Você recebe o comprovante consolidado, com invoice, fornecedor, cinco linhas de custo e rastro completo. Se precisa de contrato de câmbio, fale com a gente.</p></details>
+      <details open><summary>Como o fornecedor recebe?</summary><p>Pela rota que você escolhe na cotação. Carteira: stablecoin (USDT ou USDC) direto na carteira do fornecedor, em minutos. Conta em dólar: dólar na conta bancária dele, por ACH (1 a 2 dias úteis), Fedwire (mesmo dia útil) ou SWIFT (1 a 3 dias úteis). China continental: conta em dólar por SWIFT. Hong Kong: conta em dólar por SWIFT; carteira (USDT) caso a caso, se o fornecedor aceitar. Estados Unidos: carteira (USDC), ACH ou Fedwire.</p></details>
+      <details><summary>O que é cotação travada?</summary><p>Ao confirmar, a cotação fica fixa e o Pix sai com o valor exato. O prazo para pagar aparece na tela. Pix dentro do prazo, vale a cotação; fora dele, ela expira e nada é cobrado. A tarifa SWIFT é estimada e bancos intermediários podem descontar tarifa no caminho.</p></details>
+      <details><summary>Tem contrato de câmbio?</summary><p id="fx-note-faq">Não. Neste trilho o pagamento é feito por meio de ativo virtual referenciado em dólar, por prestador em processo de autorização no Banco Central. Você recebe o comprovante consolidado, com invoice, fornecedor, cinco linhas de custo e rastro completo. Se precisa de contrato de câmbio, fale com a gente antes de pagar.</p></details>
       <details><summary>O que é o VET equivalente?</summary><p>Total debitado em reais dividido pelos dólares da invoice, com tudo incluído. É a mesma conta do VET do contrato de câmbio do banco, para você comparar direto.</p></details>
       <details><summary>Quais são os limites?</summary><p>US$ 50 mil por pagamento e US$ 100 mil por mês no cadastro padrão. Mais que isso, com documentos financeiros no cadastro, em até 1 dia útil. <span data-hold></span></p></details>
       <details><summary>E se der errado no meio?</summary><p>Sem envio, o valor volta para a conta de origem do Pix e nenhuma taxa é cobrada. Cada mudança de status chega por e-mail.</p></details>
@@ -637,10 +639,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       <div><span class="wm" data-wm></span><p>Pagamento internacional para importadores. Esperto é ver o custo antes de pagar.</p></div>
       <div><h4>Produto</h4><ul><li><a href="#como">Como funciona</a></li><li><a href="#custos">Preços</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#faq">Perguntas</a></li></ul></div>
       <div><h4>Clientes</h4><ul><li><a href="https://app.foxypay.com.br/login">Entrar</a></li><li><a href="https://app.foxypay.com.br/criar-conta">Pedir acesso</a></li><li><a href="verificar/">Verificar comprovante</a></li></ul></div>
-      <div><h4>Empresa</h4><ul><li><a href="mailto:contato@foxypay.com.br">contato@foxypay.com.br</a></li><li><a href="marca/">Marca</a></li><li><a href="https://app.foxypay.com.br/termos">Termos de uso</a></li><li><a href="https://app.foxypay.com.br/privacidade">Privacidade</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="mailto:contato@foxypay.com.br">contato@foxypay.com.br</a></li><li><a href="https://app.foxypay.com.br/termos">Termos de uso</a></li><li><a href="https://app.foxypay.com.br/privacidade">Privacidade</a></li></ul></div>
     </div>
     <div class="regs">
-      <p>FoxyPay · Foxy Desenvolvimento de Software Não Customizável Ltda. · CNPJ 69.955.062/0001-53 · Santos, SP. Empresa de tecnologia: não é instituição financeira, de pagamento nem prestadora de serviços de ativos virtuais. Conversão e envio por [Parceiro PSAV], em processo de autorização no Banco Central; Pix recebido por instituição de pagamento autorizada. A FoxyPay não recebe, custodia nem converte recursos dos clientes. Simulações são ilustrativas e não constituem oferta. Não prestamos consultoria fiscal.</p>
+      <p>FoxyPay · Foxy Desenvolvimento de Software Não Customizável Ltda. · CNPJ 69.955.062/0001-53 · Santos, SP. Empresa de tecnologia: não é instituição financeira, de pagamento nem prestadora de serviços de ativos virtuais. Conversão e envio por prestador de serviços de ativos virtuais parceiro, em processo de autorização no Banco Central; Pix recebido por instituição de pagamento autorizada. A FoxyPay não recebe, custodia nem converte recursos dos clientes. Simulações são ilustrativas e não constituem oferta. Não prestamos consultoria fiscal.</p>
       <p>© 2026 FoxyPay</p>
     </div>
   </div>
@@ -727,7 +729,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
     $('o-bank-vet').textContent=perUsd(r.bank,usd);
     diff.textContent= hi>0 ? 'Economia de '+brl0(Math.max(0,lo))+' a '+brl0(hi) : 'Sem economia estimada frente ao banco';
     diff.style.color= hi>0 ? 'var(--musgo)' : 'var(--crit)';
-    $('o-legal').textContent='Banco: estimativa, não é cotação, com spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' (padrão '+pct(BK.spread)+') e tarifa de '+brl0(BANK_FEE)+'. Sem IOF nos dois lados.'+(rt.provisional?' *Tarifa '+rt.name+' estimada, sujeita a confirmação.':'');
+    $('o-legal').textContent='Banco: estimativa, não é cotação, com spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' (padrão '+pct(BK.spread)+') e tarifa de '+brl0(BANK_FEE)+'. IOF fora da simulação nos dois lados; se houver, aparece na cotação.'+(rt.provisional?' *Tarifa '+rt.name+' estimada, sujeita a confirmação.':'');
     $('o-hold').hidden= !(HOLD && usd>HOLD.above_usd*100);
   }
   function inputs(){ var usd=parseUsd($('usd').value); if(usd<100){usd=100;} return usd; }
@@ -759,7 +761,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem}
       +'<div class="brow"><div class="l"><b>Banco</b><span class="v">'+brl0(lo)+' a '+brl0(hi)+'</span></div><div class="track"><i class="rng" style="margin-left:'+w(lo)+';width:'+(100-parseFloat(w(lo)))+'%"></i></div><small><span>estimativa, não é cotação · spread de '+pct(BK.spread_min)+' a '+pct(BK.spread_max)+' + '+brl0(BANK_FEE)+'</span><span>prazo do banco varia</span></small></div>'
       +'<div class="brow fx"><div class="l"><b>FoxyPay</b><span class="v">'+brl0(fx)+'</span></div><div class="track"><i style="width:'+w(fx)+'"></i></div><small><span>'+brl0(fxb)+' no beta · com comprovante · minutos na rota carteira</span></small></div>'
       +(diy?'<div class="brow"><div class="l"><b>Por conta própria</b><span class="v">≈ '+brl0(diy)+'</span></div><div class="track"><i style="width:'+w(diy)+'"></i></div><small><span>sem CNPJ, sem invoice, sem comprovante</span></small></div>':'')
-      +'<p class="legal" style="margin-top:14px">Sem IOF nos dois lados; se houver IOF, ele aparece na cotação. Conta em dólar soma a tarifa de liquidação da rota. Prazos de banco e de conta própria variam.</p>';
+      +'<p class="legal" style="margin-top:14px">IOF fora da simulação nos dois lados; se houver, aparece na cotação. Conta em dólar soma a tarifa de liquidação da rota. Prazos de banco e de conta própria variam.</p>';
   }
 
   function withTimeout(p,ms){ return Promise.race([p, new Promise(function(_,rej){ setTimeout(function(){rej(new Error('timeout'))},ms); })]); }

@@ -29,7 +29,7 @@ window.FOXYPAY = {
   // Rota indicada por destino. A primeira de `routes` é a padrão; `asset` é a stablecoin da rota carteira.
   destinations: {
     cn: { name: "China continental", routes: ["swift"] },
-    hk: { name: "Hong Kong",         routes: ["wallet", "swift"],          asset: "USDT" },
+    hk: { name: "Hong Kong",         routes: ["swift", "wallet"],          asset: "USDT" },
     us: { name: "Estados Unidos",    routes: ["wallet", "ach", "fedwire"], asset: "USDC" }
   },
   destination_order: ["cn", "hk", "us"],
